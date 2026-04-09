@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Admin – Select Car</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN -->
+  <div id="loginSection" class="container login-container">
+    <header>
+      <h1>Painel Administrativo</h1>
+      <p class="subtitle">Briefing – Select Car</p>
+    </header>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="adminUser">Usuário</label>
+        <input type="text" id="adminUser" placeholder="Usuário" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="adminPass">Senha</label>
+        <input type="password" id="adminPass" placeholder="Senha" autocomplete="current-password" required />
+      </div>
+      <span class="error" id="loginError"></span>
+      <button type="submit" class="btn-submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- PAINEL -->
+  <div id="adminSection" class="hidden">
+    <div class="admin-topbar">
+      <div class="admin-topbar-left">
+        <span>Painel Admin – Select Car</span>
+      </div>
+      <button id="btnLogout" class="btn-logout">Sair</button>
+    </div>
+
+    <div class="admin-content">
+      <div class="admin-header-row">
+        <h2>Briefings Recebidos</h2>
+        <div class="admin-actions">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar..." class="search-input" />
+          <button id="btnExport" class="btn-export">⬇ Exportar CSV</button>
+          <button id="btnClearAll" class="btn-danger">🔄 Atualizar</button>
+        </div>
+      </div>
+
+      <p id="totalCount" class="total-count"></p>
+
+      <div class="table-wrapper">
+        <table id="inscricoesTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Data</th>
+              <th>1.1 O que é a Select Car</th>
+              <th>1.2 Serviços</th>
+              <th>1.3 Tempo</th>
+              <th>1.4 Como começou</th>
+              <th>1.5 Diferencial</th>
+              <th>2.1 Por que mudar</th>
+              <th>2.2 O que não gosta</th>
+              <th>2.3 O que manter</th>
+              <th>2.4 Visão de futuro</th>
+              <th>3.1 Cliente hoje</th>
+              <th>3.2 Cliente ideal</th>
+              <th>3.3 Preocupações</th>
+              <th>4.1 Personalidade</th>
+              <th>4.2 Palavras da marca</th>
+              <th>4.3 Sensação</th>
+              <th>5.1 Cores manter</th>
+              <th>5.2 Cores evitar</th>
+              <th>5.3 Discreto/Chamativo</th>
+              <th>5.4 Moderna/Clássica</th>
+              <th>5.5 Estilo de logo</th>
+              <th>6.1 Marcas admiradas</th>
+              <th>6.2 Marcas não gosta</th>
+              <th>6.3 Restrições</th>
+              <th>7.1 Aplicações</th>
+              <th>7.1 Outros usos</th>
+              <th>8 Frase da marca</th>
+              <th>9 Extras</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <p id="emptyMsg" class="empty-msg hidden">Nenhum briefing encontrado.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
